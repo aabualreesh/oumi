@@ -1,0 +1,298 @@
+direction: right
+
+title: |md
+  # Private Equity Management Company
+  ## Internal Organization Structure
+|
+
+# Executive Leadership Layer
+executive: Executive Leadership {
+  style: {
+    fill: "#E8F4F8"
+    stroke: "#2C5F7F"
+    stroke-width: 2
+  }
+
+  ceo: Managing Partner / CEO {
+    shape: rectangle
+    style.fill: "#D1E9F5"
+  }
+
+  mgmt_committee: Management Committee {
+    shape: rectangle
+    style.fill: "#D1E9F5"
+  }
+
+  senior_partners: Senior Partners {
+    shape: rectangle
+    style.fill: "#D1E9F5"
+  }
+}
+
+# Investment Division
+investment: Investment Division {
+  style: {
+    fill: "#FFF4E6"
+    stroke: "#D97706"
+    stroke-width: 2
+  }
+
+  ic: Investment Committee {
+    style.fill: "#FFE9C1"
+
+    ic_members: IC Members {
+      shape: rectangle
+    }
+  }
+
+  teams: Investment Teams {
+    style.fill: "#FFE9C1"
+
+    sector_a: Sector Team A\n(Technology) {
+      shape: rectangle
+    }
+
+    sector_b: Sector Team B\n(Healthcare) {
+      shape: rectangle
+    }
+
+    sector_c: Sector Team C\n(Industrials) {
+      shape: rectangle
+    }
+  }
+
+  professionals: Investment Professionals {
+    style.fill: "#FFE9C1"
+
+    partners: Partners {shape: rectangle}
+    principals: Principals {shape: rectangle}
+    vps: Vice Presidents {shape: rectangle}
+    associates: Associates {shape: rectangle}
+    analysts: Analysts {shape: rectangle}
+
+    partners -> principals: manages
+    principals -> vps: manages
+    vps -> associates: manages
+    associates -> analysts: manages
+  }
+
+  execution: Deal Execution {
+    style.fill: "#FFE9C1"
+
+    transaction: Transaction Team {shape: rectangle}
+    dd: Due Diligence {shape: rectangle}
+    valuation: Valuation & Modeling {shape: rectangle}
+
+    transaction -> dd: coordinates
+    transaction -> valuation: coordinates
+  }
+}
+
+# Portfolio Management & Operations
+operations: Portfolio Management & Operations {
+  style: {
+    fill: "#F0FDF4"
+    stroke: "#15803D"
+    stroke-width: 2
+  }
+
+  coo: Chief Operating Officer {
+    shape: rectangle
+    style.fill: "#DCFCE7"
+  }
+
+  operating_partners: Operating Partners {
+    shape: rectangle
+    style.fill: "#DCFCE7"
+  }
+
+  value_creation: Value Creation Team {
+    shape: rectangle
+    style.fill: "#DCFCE7"
+  }
+
+  monitoring: Portfolio Monitoring {
+    shape: rectangle
+    style.fill: "#DCFCE7"
+  }
+
+  esg: ESG & Sustainability {
+    shape: rectangle
+    style.fill: "#DCFCE7"
+  }
+}
+
+# Support Functions
+support: Support Functions {
+  style: {
+    fill: "#F5F3FF"
+    stroke: "#7C3AED"
+    stroke-width: 2
+  }
+
+  finance: Finance {
+    style.fill: "#EDE9FE"
+
+    cfo: Chief Financial Officer {shape: rectangle}
+    controller: Controller {shape: rectangle}
+    fund_acct: Fund Accounting {shape: rectangle}
+    fpa: FP&A {shape: rectangle}
+    tax: Tax {shape: rectangle}
+
+    cfo -> controller
+    cfo -> fund_acct
+    cfo -> fpa
+    cfo -> tax
+  }
+
+  legal: Legal & Compliance {
+    style.fill: "#EDE9FE"
+
+    gc: General Counsel {shape: rectangle}
+    compliance: Compliance Officer {shape: rectangle}
+    legal_team: Legal Team {shape: rectangle}
+    regulatory: Regulatory Affairs {shape: rectangle}
+
+    gc -> compliance
+    gc -> legal_team
+    gc -> regulatory
+  }
+
+  ir: Investor Relations {
+    style.fill: "#EDE9FE"
+
+    head_ir: Head of IR {shape: rectangle}
+    ir_team: IR Team {shape: rectangle}
+    capital: Capital Formation {shape: rectangle}
+    lp_report: LP Reporting {shape: rectangle}
+
+    head_ir -> ir_team
+    head_ir -> capital
+    head_ir -> lp_report
+  }
+
+  hr: Human Resources {
+    style.fill: "#EDE9FE"
+
+    head_hr: Head of HR {shape: rectangle}
+    recruiting: Talent Acquisition {shape: rectangle}
+    learning: Learning & Development {shape: rectangle}
+    comp: Compensation {shape: rectangle}
+
+    head_hr -> recruiting
+    head_hr -> learning
+    head_hr -> comp
+  }
+
+  tech: Technology & Data {
+    style.fill: "#EDE9FE"
+
+    cto: CTO / Head of IT {shape: rectangle}
+    infra: IT Infrastructure {shape: rectangle}
+    analytics: Data Analytics {shape: rectangle}
+    security: Cybersecurity {shape: rectangle}
+
+    cto -> infra
+    cto -> analytics
+    cto -> security
+  }
+
+  corporate: Corporate Services {
+    style.fill: "#EDE9FE"
+
+    office: Office Management {shape: rectangle}
+    procurement: Procurement {shape: rectangle}
+    comms: Communications {shape: rectangle}
+
+    office -> procurement
+    office -> comms
+  }
+}
+
+# Primary Reporting Relationships
+executive.ceo -> executive.mgmt_committee: oversees
+executive.mgmt_committee -> executive.senior_partners: includes
+executive.senior_partners -> investment.ic.ic_members: leads
+
+executive.ceo -> operations.coo: reports to
+executive.ceo -> support.finance.cfo: reports to
+executive.ceo -> support.legal.gc: reports to
+executive.ceo -> support.ir.head_ir: reports to
+
+investment.ic.ic_members -> investment.teams: governs
+investment.teams -> investment.professionals.partners: staffed by
+
+operations.coo -> operations.operating_partners: manages
+operations.coo -> operations.value_creation: manages
+operations.coo -> operations.monitoring: manages
+operations.coo -> operations.esg: manages
+operations.coo -> support.hr.head_hr: manages
+operations.coo -> support.tech.cto: manages
+operations.coo -> support.corporate.office: manages
+
+# Cross-functional Relationships (dotted lines)
+investment.teams.sector_a -> operations.operating_partners: {
+  style.stroke-dash: 3
+  label: "portfolio\nsupport"
+}
+
+investment.teams.sector_b -> operations.operating_partners: {
+  style.stroke-dash: 3
+}
+
+investment.teams.sector_c -> operations.operating_partners: {
+  style.stroke-dash: 3
+}
+
+operations.value_creation -> investment.teams: {
+  style.stroke-dash: 3
+  label: "strategy\ninput"
+}
+
+support.legal.legal_team -> investment.execution.transaction: {
+  style.stroke-dash: 3
+  label: "deal\nsupport"
+}
+
+support.finance.fund_acct -> investment.teams: {
+  style.stroke-dash: 3
+  label: "reporting"
+}
+
+investment.teams -> investment.execution.transaction: {
+  label: "collaborates"
+}
+
+# Notes
+notes: {
+  note1: |md
+    **GP Entity Management**
+
+    The GP entity is established and
+    managed by the Executive Leadership
+    who oversee all firm operations
+  | {
+    shape: text
+    near: executive
+    style: {
+      font-size: 14
+      fill: "#FFFAEB"
+      stroke: "#F59E0B"
+    }
+  }
+
+  note2: |md
+    **Core Investment Activities**
+
+    Sourcing, due diligence, execution,
+    and portfolio management
+  | {
+    shape: text
+    near: investment
+    style: {
+      font-size: 14
+      fill: "#FFFAEB"
+      stroke: "#F59E0B"
+    }
+  }
+}

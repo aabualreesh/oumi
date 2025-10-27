@@ -1,0 +1,178 @@
+@startuml PE Firm Internal Structure
+!define RECTANGLE class
+
+skinparam backgroundColor #FEFEFE
+skinparam roundcorner 10
+skinparam shadowing false
+
+' Color scheme
+skinparam package {
+    BackgroundColor<<executive>> #E8F4F8
+    BorderColor<<executive>> #2C5F7F
+    BackgroundColor<<investment>> #FFF4E6
+    BorderColor<<investment>> #D97706
+    BackgroundColor<<operations>> #F0FDF4
+    BorderColor<<operations>> #15803D
+    BackgroundColor<<support>> #F5F3FF
+    BorderColor<<support>> #7C3AED
+}
+
+title Private Equity Management Company - Internal Organization Structure
+
+package "Executive Leadership" <<executive>> {
+    [Managing Partner / CEO]
+    [Management Committee]
+    [Senior Partners]
+}
+
+package "Investment Division" <<investment>> {
+    package "Investment Committee" {
+        [IC Members]
+    }
+
+    package "Investment Teams" {
+        [Sector Team A\n(e.g., Technology)]
+        [Sector Team B\n(e.g., Healthcare)]
+        [Sector Team C\n(e.g., Industrials)]
+    }
+
+    package "Investment Professionals" {
+        [Partners]
+        [Principals]
+        [Vice Presidents]
+        [Associates]
+        [Analysts]
+    }
+
+    package "Deal Execution" {
+        [Transaction Team]
+        [Due Diligence]
+        [Valuation & Modeling]
+    }
+}
+
+package "Portfolio Management & Operations" <<operations>> {
+    [Chief Operating Officer]
+    [Operating Partners]
+    [Value Creation Team]
+    [Portfolio Monitoring]
+    [ESG & Sustainability]
+}
+
+package "Support Functions" <<support>> {
+    package "Finance" {
+        [Chief Financial Officer]
+        [Controller]
+        [Fund Accounting]
+        [FP&A]
+        [Tax]
+    }
+
+    package "Legal & Compliance" {
+        [General Counsel]
+        [Compliance Officer]
+        [Legal Team]
+        [Regulatory Affairs]
+    }
+
+    package "Investor Relations" {
+        [Head of IR]
+        [IR Team]
+        [Capital Formation]
+        [LP Reporting]
+    }
+
+    package "Human Resources" {
+        [Head of HR]
+        [Talent Acquisition]
+        [Learning & Development]
+        [Compensation]
+    }
+
+    package "Technology & Data" {
+        [CTO / Head of IT]
+        [IT Infrastructure]
+        [Data Analytics]
+        [Cybersecurity]
+    }
+
+    package "Corporate Services" {
+        [Office Management]
+        [Procurement]
+        [Communications]
+    }
+}
+
+' Reporting relationships
+[Managing Partner / CEO] --> [Management Committee]
+[Management Committee] --> [Senior Partners]
+
+[Managing Partner / CEO] --> [Chief Operating Officer]
+[Managing Partner / CEO] --> [Chief Financial Officer]
+[Managing Partner / CEO] --> [General Counsel]
+[Managing Partner / CEO] --> [Head of IR]
+
+[Senior Partners] --> [IC Members]
+[IC Members] --> [Investment Teams]
+
+[Investment Teams] --> [Partners]
+[Partners] --> [Principals]
+[Principals] --> [Vice Presidents]
+[Vice Presidents] --> [Associates]
+[Associates] --> [Analysts]
+
+[Investment Teams] ..> [Transaction Team] : collaborate
+[Transaction Team] --> [Due Diligence]
+[Transaction Team] --> [Valuation & Modeling]
+
+[Chief Operating Officer] --> [Operating Partners]
+[Chief Operating Officer] --> [Value Creation Team]
+[Chief Operating Officer] --> [Portfolio Monitoring]
+[Chief Operating Officer] --> [ESG & Sustainability]
+
+[Chief Financial Officer] --> [Controller]
+[Chief Financial Officer] --> [Fund Accounting]
+[Chief Financial Officer] --> [FP&A]
+[Chief Financial Officer] --> [Tax]
+
+[General Counsel] --> [Compliance Officer]
+[General Counsel] --> [Legal Team]
+[General Counsel] --> [Regulatory Affairs]
+
+[Head of IR] --> [IR Team]
+[Head of IR] --> [Capital Formation]
+[Head of IR] --> [LP Reporting]
+
+[Chief Operating Officer] --> [Head of HR]
+[Head of HR] --> [Talent Acquisition]
+[Head of HR] --> [Learning & Development]
+[Head of HR] --> [Compensation]
+
+[Chief Operating Officer] --> [CTO / Head of IT]
+[CTO / Head of IT] --> [IT Infrastructure]
+[CTO / Head of IT] --> [Data Analytics]
+[CTO / Head of IT] --> [Cybersecurity]
+
+[Chief Operating Officer] --> [Office Management]
+[Office Management] --> [Procurement]
+[Office Management] --> [Communications]
+
+' Cross-functional relationships
+[Investment Teams] ..> [Operating Partners] : portfolio support
+[Value Creation Team] ..> [Investment Teams] : strategy input
+[Legal Team] ..> [Transaction Team] : deal support
+[Fund Accounting] ..> [Investment Teams] : reporting
+
+note right of [Managing Partner / CEO]
+    The GP entity is managed
+    by the Executive Leadership
+    who oversee all operations
+end note
+
+note bottom of [Investment Division]
+    Core investment activities:
+    sourcing, diligence, execution,
+    and portfolio management
+end note
+
+@enduml
